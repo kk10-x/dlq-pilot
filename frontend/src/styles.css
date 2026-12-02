@@ -160,3 +160,48 @@ body {
   display: grid; grid-template-columns: 90px 70px 150px 1fr 70px;
   gap: 10px; font-size: 12px; padding: 3px 0;
 }
+
+/* ---------- phones: stack the three columns and let the page scroll ---------- */
+@media (max-width: 760px) {
+  .shell { height: auto; min-height: 100vh; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
+  .brand { white-space: nowrap; }
+  .topbar-right { flex-wrap: wrap; gap: 10px; }
+  .stat, .mode-badge { white-space: nowrap; }
+
+  .columns { flex-direction: column; }
+  .sidebar, .inspector { width: 100%; border: none; border-bottom: 1px solid var(--border); }
+  .sidebar { overflow: visible; }
+  .queue-row { min-height: 44px; }
+  .main { overflow: visible; padding: 14px; }
+  .main-head { flex-wrap: wrap; gap: 4px 12px; }
+  .main-head h2 { overflow-wrap: anywhere; }
+
+  /* each failure group becomes a card */
+  .groups, .groups tbody { display: block; }
+  .groups thead { display: none; }
+  .groups tbody tr {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding: 12px; margin-bottom: 8px;
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .groups td { padding: 0; border: none; }
+  .groups td.label { flex-basis: 100%; max-width: none; white-space: normal; overflow-wrap: anywhere; }
+  .groups td.num::after { content: " msgs"; color: var(--dim); font-weight: 400; }
+  .groups td:last-child::before { content: "last seen "; }
+  .groups td.empty { flex-basis: 100%; }
+
+  .btn { min-height: 40px; }
+  .replay-controls { gap: 10px; }
+  .replay-controls input { min-height: 40px; font-size: 16px; }
+
+  .inspector { overflow: visible; }
+  .msg-list { max-height: 60vh; overflow-y: auto; }
+  .msg-head { min-height: 40px; align-items: center; }
+  .kv { gap: 12px; }
+  .kv .mono { overflow-wrap: anywhere; text-align: right; }
+
+  .audit-row { grid-template-columns: auto auto 1fr auto; gap: 4px 10px; padding: 6px 0; }
+  .audit-row span { overflow-wrap: anywhere; }
+  .audit-row span:nth-child(4) { grid-column: 1 / -1; order: 1; }
+}
